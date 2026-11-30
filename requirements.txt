@@ -1,0 +1,361 @@
+app.py
+
+Updated
+
+Replaces Ollama embeddings with HuggingFace embeddings, retains FAISS, Groq and chat history.
+
+Download app.py
+
+requirements.txt
+
+Updated dependencies, including FAISS CPU, PyPDF and sentence-transformers.
+
+Download requirements-deploy.txt
+
+Dockerfile
+
+Required to run Streamlit on Hugging Face Spaces using Docker.
+
+Download Dockerfile
+
+Hugging Face README
+
+Download README template
+
+.gitignore
+
+Download .gitignore template
+
+Rename requirements-deploy.txt to requirements.txt and README-HF-Space.md to README.md when preparing your project.
+Step 2 — Test locally before deployment
+In your VS Code project folder, your structure should be:
+RAG_Chatbot/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── Dockerfile
+├── .gitignore
+└── .env
+
+
+Your local .env should contain your newly generated Groq key:
+GROQ_API_KEY=YOUR_NEW_GROQ_API_KEY
+
+
+The AstraDB credentials are not needed for this particular application because your current code uses FAISS, not AstraDB.
+
+Open the VS Code terminal:
+conda activate C:\Users\Lenovo\Desktop\GenAI\venv
+
+
+Install dependencies:
+pip install -r requirements.txt
+
+
+Run your application:
+streamlit run app.py
+
+
+Local testing
+Verify:
+1. Application opens in the browser.
+2. Upload a PDF or TXT document.
+3. Enter a session ID.
+4. Ask a question about the document.
+5. Check whether the answer is generated.
+6. Ask a follow-up question to test chat history.
+Don't proceed until this works locally.
+
+Step 3 — Push the project to GitHub
+
+
+
+
+
+
+
+
+fraigo.github.io
+
+
+1. Open GitHub — Create Repository.
+2. Repository name: RAG-Chatbot.
+3. Choose Public or Private.
+4. Don't initialize with README if you already have one locally.
+5. Click Create Repository.
+Push using VS Code terminal
+Inside your project directory:
+git init
+git add app.py requirements.txt README.md Dockerfile .gitignore
+git commit -m "Prepare RAG application for deployment"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/RAG-Chatbot.git
+git push -u origin main
+
+
+Replace YOUR_USERNAME with your GitHub username.
+
+Security check before pushing:
+git status
+
+
+Make sure .env is not staged or committed.
+
+If it was previously committed, remove it from Git tracking and rotate the exposed credentials.
+
+Your repository should look like:
+
+
+
+
+
+
+
+
+medium.com
+
+
+
+Step 4 — Deploy on Streamlit Community Cloud
+Task 1
+
+
+
+
+
+
+
+
+docs.streamlit.io
+
+
+1. Visit Streamlit Community Cloud.
+2. Sign in using GitHub.
+3. Click Create app.
+4. Select your GitHub repository.
+Configure:
+Setting	Value
+Repository	YOUR_USERNAME/RAG-Chatbot
+Branch	main
+Main file path	app.py
+Python version	3.11
+
+Configure secrets
+In Advanced settings, find the Secrets field and add:
+GROQ_API_KEY = "YOUR_NEW_GROQ_API_KEY"
+
+
+Do not paste your .env file contents.
+5. Click Deploy.
+6. Wait for dependency installation and application startup.
+Streamlit Community Cloud deploys directly from GitHub and supports configuring secrets during deployment. 
+Streamlit Docs+1
+
+Expected result
+You'll receive a public URL similar to:
+https://rag-chatbot.streamlit.app
+
+
+The actual URL will be assigned by Streamlit.
+
+Step 5 — Deploy on Hugging Face Spaces
+Task 2
+Important: Hugging Face has deprecated its built-in Streamlit SDK option. For a new Streamlit Space, select Docker SDK and use the supplied Dockerfile. 
+Hugging Face+1
+
+
+
+
+
+
+
+
+
+datacamp.com
+
+
+A. Create a new Space
+1. Visit Hugging Face — Create New Space.
+2. Enter Space name: rag-chatbot.
+3. Select SDK: Docker.
+4. Choose Hardware: CPU Basic initially.
+5. Choose visibility.
+6. Click Create Space.
+B. Upload these files
+Your Space repository should contain:
+rag-chatbot/
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+└── README.md
+
+
+Use the generated Dockerfile and README template I provided above.
+
+The README starts with this configuration:
+---
+title: RAG ChatGroq with History
+emoji: 📄
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
+
+C. Configure the Groq API key
+Open your Space:
+
+Settings → Variables and secrets → New secret
+
+Enter:
+Field	Value
+Name	GROQ_API_KEY
+Value	Your newly generated Groq API key
+
+Save the secret.
+D. Deploy
+Hugging Face will:
+1. Build the Docker image.
+2. Install Python dependencies.
+3. Start Streamlit on port 7860.
+4. Publish your application.
+You can monitor the build and application logs under the Space.
+
+Expected URL format:
+https://YOUR_USERNAME-rag-chatbot.hf.space
+
+
+
+Step 6 — Validation and comparison
+Task 3
+Once both deployments finish, test the same PDF and questions on both platforms.
+Validation	Streamlit Cloud	Hugging Face
+Application loads	Test	Test
+PDF upload works	Test	Test
+TXT upload works	Test	Test
+Groq API works	Test	Test
+Embeddings generated	Test	Test
+FAISS retrieval works	Test	Test
+Chat history works	Test	Test
+
+Platform comparison for your assignment
+Criteria	Streamlit Cloud	Hugging Face Spaces
+Setup	Very easy	Requires Docker for Streamlit
+GitHub integration	Direct	Git-based Space repository
+Customization	Limited infrastructure control	More Docker control
+Secrets	App settings	Space settings
+Best suited for	Quick Streamlit deployment	ML demos and hosted AI applications
+
+When to use which?
+- Streamlit Cloud: Quick deployment, prototypes, dashboards and straightforward Python applications.
+- Hugging Face Spaces: Sharing AI/ML demos, model-related applications and customized container deployments.
+
+Let's execute this one step at a time
+I recommend deploying Streamlit Cloud first, then Hugging Face Spaces.
+Where are you currently?
+
+I need to replace the files and test locally.
+
+My application works locally; I need GitHub setup.
+
+My code is on GitHub; I am ready for Streamlit Cloud.
+
+Streamlit Cloud is deployed; I need Hugging Face Spaces.
+
+Continue
+My suggestion: Start with local testing. Once the updated application runs successfully, we'll push it to GitHub and deploy it.
+
+
+
+
+
+
+app.pyCoderequirements-deploy.txtDocumentDockerfileCodeREADME-HF-Space.mdDocument
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Think
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+streamlit
+python-dotenv
+langchain
+langchain-core
+langchain-community
+langchain-groq
+langchain-text-splitters
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+pypdf
